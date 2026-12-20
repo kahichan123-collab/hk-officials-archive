@@ -55,6 +55,12 @@ a { color: var(--gold); }
   border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
 }
 .site-nav a:hover { background: rgba(176,141,87,.12); color: var(--ink); border-color: rgba(176,141,87,.25); }
+.lang-switch {
+  color: var(--ink-secondary); text-decoration: none; padding: 6px 12px;
+  border-radius: 999px; border: 1px solid var(--border-strong); white-space: nowrap;
+  font-size: 12.5px; margin-left: auto;
+}
+.lang-switch:hover { color: var(--ink); border-color: var(--gold); background: rgba(176,141,87,.12); }
 .hero {
   background: linear-gradient(135deg, #102038 0%, #193152 60%, #0E1B2F 100%);
   color: #F7F4EE; padding: 42px 0 38px; border-bottom: 3px solid var(--gold);
@@ -130,6 +136,16 @@ a { color: var(--gold); }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .site-footer a { color: var(--muted); text-decoration: none; padding-right: 12px; }
 .site-footer a:hover { color: var(--gold); }
+html[lang="en"] body {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, var(--font-sans);
+}
+html[lang="en"] .brand-text,
+html[lang="en"] .hero h1,
+html[lang="en"] .toc-title,
+html[lang="en"] .paper h2,
+html[lang="en"] .paper h3 {
+  font-family: Georgia, "Times New Roman", serif;
+}
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; padding-top: 22px; }
   .toc { position: static; max-height: 320px; overflow-y: auto; }
@@ -150,7 +166,7 @@ a { color: var(--gold); }
   .paper h3 { font-size: 17px; }
 }
 @media print {
-  .site-header, .site-nav, .toc, .site-footer, .hero { display: none !important; }
+  .site-header, .site-nav, .toc, .site-footer, .hero, .lang-switch { display: none !important; }
   body { background: #fff; }
   .layout { display: block; padding: 0; }
   .paper { border: 0; box-shadow: none; padding: 0; }
@@ -166,6 +182,7 @@ a { color: var(--gold); }
         <a href="./paper.md">Markdown 原文</a>
         <a href="https://github.com/kahichan123-collab/hk-officials-archive">GitHub</a>
       </nav>
+      <a class="lang-switch" href="./en/" lang="en" title="Switch to English">English</a>
     </div>
   </header>
   <section class="hero">
